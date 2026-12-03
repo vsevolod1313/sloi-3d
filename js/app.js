@@ -185,6 +185,10 @@
         break;
       case 'confirm-yes': runPendingConfirm(); break;
       case 'toggle-mobile': document.body.classList.toggle('nav-open'); break;
+      case 'start-tour':
+        document.body.classList.remove('nav-open');
+        if (root.Tour) root.Tour.start();
+        break;
       case 'theme-toggle':
         db.settings.theme = db.settings.theme === 'dark' ? 'light' : 'dark';
         saveDb();

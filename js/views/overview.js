@@ -41,6 +41,7 @@
           '<div class="onboarding-actions">' +
             '<button type="button" class="btn primary" data-action="open-spool-modal">' + UI.icon('plus') + 'Добавить катушку</button>' +
             '<button type="button" class="btn ghost" data-action="seed-demo">Посмотреть на демо-данных</button>' +
+            '<button type="button" class="btn ghost" data-action="start-tour">Пройти обучение</button>' +
           '</div>' +
         '</div>' +
         '<div class="onboarding-steps">' +

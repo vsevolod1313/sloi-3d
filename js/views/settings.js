@@ -99,7 +99,9 @@
           '<div class="formula"><span class="formula-title">Время на заказ</span><p>часы печати + часы работы</p><span class="muted">Показывается в списке и карточке заказа</span></div>' +
           '<div class="formula"><span class="formula-title">Окупаемость принтера</span><p>прибыль заказов ÷ стоимость принтера</p><span class="muted">Стоимость и дата покупки — в карточке принтера</span></div>' +
         '</div>' +
-        '<p class="hint">Слой — локальный учёт 3D-печати. Версия 1.0 · заказы, пластик по категориям и обслуживание принтера в одном месте.</p>' +
+        '<div class="settings-tour-row"><button type="button" class="btn ghost sm" data-action="start-tour">' + UI.icon('info') + 'Пройти обучение по сайту</button>' +
+          '<span class="hint">Короткая экскурсия по всем разделам с подсказками.</span></div>' +
+        '<p class="hint">Слой — учёт 3D-печати. Версия 1.0 · заказы, пластик по категориям и обслуживание принтера в одном месте.</p>' +
       '</section>' +
 
     '</div>';

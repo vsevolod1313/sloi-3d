@@ -38,6 +38,13 @@
 
       <nav class="nav" id="nav" aria-label="Разделы"></nav>
 
+      <button type="button" class="sidebar-help" data-action="start-tour">
+        <span class="sidebar-help-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.7 2.7 0 0 1 5.2.9c0 1.6-2.4 1.9-2.4 3.5"/><path d="M12 17h.01"/></svg>
+        </span>
+        <span class="sidebar-help-text"><strong>Обучение</strong><small>как всё устроено</small></span>
+      </button>
+
       <div class="sidebar-foot">
         <div class="storage-note">
           <span class="storage-dot" aria-hidden="true"></span>
@@ -68,6 +75,9 @@
           <p id="page-subtitle"></p>
         </div>
         <div class="topbar-actions" id="topbar-actions"></div>
+        <button type="button" class="icon-btn topbar-help" data-action="start-tour" title="Обучение по сайту" aria-label="Обучение по сайту">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.7 2.7 0 0 1 5.2.9c0 1.6-2.4 1.9-2.4 3.5"/><path d="M12 17h.01"/></svg>
+        </button>
       </header>
 
       <main class="view" id="view" aria-live="polite"></main>
@@ -87,6 +97,7 @@
   <script src="js/views/printers.js"></script>
   <script src="js/views/maintenance.js"></script>
   <script src="js/views/settings.js"></script>
+  <script src="js/tour.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
