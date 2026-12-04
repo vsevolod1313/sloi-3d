@@ -3,6 +3,8 @@
   'use strict';
 
   var STORAGE_KEY = 'sloi3d:tour-done';
+  var INTRO_SEEN_KEY = 'sloi3d:tour-intro-seen';
+  var INTRO_DISMISSED_KEY = 'sloi3d:tour-intro-dismissed';
   var STEPS = [
     {
       page: null,
@@ -443,10 +445,36 @@
     try { return localStorage.getItem(STORAGE_KEY) === '1'; } catch (err) { return false; }
   }
 
+  function introWasShown() {
+    try {
+      return isDone() ||
+        localStorage.getItem(INTRO_SEEN_KEY) === '1' ||
+        localStorage.getItem(INTRO_DISMISSED_KEY) === '1';
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function claimIntro() {
+    if (introWasShown()) return false;
+    try { localStorage.setItem(INTRO_SEEN_KEY, '1'); } catch (err) { /* noop */ }
+    return true;
+  }
+
+  function dismissIntro() {
+    try {
+      localStorage.setItem(INTRO_SEEN_KEY, '1');
+      localStorage.setItem(INTRO_DISMISSED_KEY, '1');
+    } catch (err) { /* noop */ }
+  }
+
   root.Tour = {
     start: start,
     isActive: isActive,
     isDone: isDone,
+    claimIntro: claimIntro,
+    dismissIntro: dismissIntro,
+    introWasShown: introWasShown,
     steps: STEPS.length
   };
 })(typeof self !== 'undefined' ? self : this);

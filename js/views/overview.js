@@ -21,6 +21,23 @@
 
     var html = '';
 
+    var showTourIntro = !isEmpty && root.Tour && root.Tour.claimIntro ? root.Tour.claimIntro() : false;
+    if (showTourIntro) {
+      html += '<section class="tour-intro">' +
+        '<span class="tour-intro-icon" aria-hidden="true">' + UI.icon('help') + '</span>' +
+        '<div class="tour-intro-main">' +
+          '<span class="eyebrow">Обучение</span>' +
+          '<h2>Первый раз в «Слое»?</h2>' +
+          '<p>Проведу по всем разделам: покажу, где добавить пластик, как посчитать заказ, настроить принтер и увидеть его окупаемость. Займёт пару минут.</p>' +
+          '<div class="tour-intro-points"><span>Заказы</span><span>Пластик</span><span>Принтеры</span><span>Обслуживание</span><span>Настройки</span></div>' +
+        '</div>' +
+        '<div class="tour-intro-actions">' +
+          '<button type="button" class="btn primary" data-action="start-tour">' + UI.icon('help') + 'Начать обучение</button>' +
+          '<button type="button" class="btn ghost" data-action="dismiss-tour-intro">Скрыть</button>' +
+        '</div>' +
+      '</section>';
+    }
+
     if (banner) {
       html += '<div class="notice">' +
         '<span class="notice-icon">' + UI.icon('info') + '</span>' +

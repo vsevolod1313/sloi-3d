@@ -187,7 +187,14 @@
       case 'toggle-mobile': document.body.classList.toggle('nav-open'); break;
       case 'start-tour':
         document.body.classList.remove('nav-open');
-        if (root.Tour) root.Tour.start();
+        if (root.Tour) {
+          root.Tour.dismissIntro();
+          root.Tour.start();
+        }
+        break;
+      case 'dismiss-tour-intro':
+        if (root.Tour) root.Tour.dismissIntro();
+        render();
         break;
       case 'theme-toggle':
         db.settings.theme = db.settings.theme === 'dark' ? 'light' : 'dark';

@@ -39,6 +39,7 @@
     print: '<path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="7" rx="2"/><path d="M7 14h10v7H7z"/>',
     alert: '<path d="M12 3 2 21h20L12 3Z"/><path d="M12 9v5M12 17h.01"/>',
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+    help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.7 2.7 0 0 1 5.2.9c0 1.6-2.4 1.9-2.4 3.5"/><path d="M12 17h.01"/>',
     ruble: '<path d="M8 21V4h5a4.2 4.2 0 0 1 0 8.4H8"/><path d="M6 16.4h9"/>',
     box: '<path d="m21 8-9-5-9 5v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5M12 13v8"/>',
     chart: '<path d="M4 20V11M10 20V5M16 20v-6M22 20H2"/>',
