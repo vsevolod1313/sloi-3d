@@ -65,6 +65,8 @@
 
   function applyTheme() {
     document.documentElement.setAttribute('data-theme', db.settings.theme === 'dark' ? 'dark' : 'light');
+    var themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) themeMeta.setAttribute('content', db.settings.theme === 'dark' ? '#08080a' : '#f4f1ea');
     var toggle = document.querySelector('[data-theme-toggle]');
     if (toggle) {
       toggle.setAttribute('aria-label', db.settings.theme === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему');

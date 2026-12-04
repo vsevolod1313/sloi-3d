@@ -6,7 +6,7 @@
   'use strict';
 
   var KEY = 'sloi3d:v1';
-  var VERSION = 1;
+  var VERSION = 2;
 
   var DEFAULT_CATEGORIES = [
     'Сопла и хотэнд',
@@ -23,7 +23,7 @@
       laborRate: 600,
       electricityTariff: 5.6,
       defaultMarkup: 45,
-      theme: 'light'
+      theme: 'dark'
     };
   }
 
@@ -55,6 +55,7 @@
   function normalize(input) {
     var db = input && typeof input === 'object' ? input : {};
     var base = defaults();
+    var previousVersion = Number(db.version) || 0;
     var out = {
       version: VERSION,
       meta: Object.assign({}, base.meta, db.meta || {}),
@@ -81,7 +82,12 @@
     out.settings.laborRate = Calc.num(out.settings.laborRate);
     out.settings.electricityTariff = Calc.num(out.settings.electricityTariff);
     out.settings.defaultMarkup = Calc.num(out.settings.defaultMarkup);
-    if (out.settings.theme !== 'dark') out.settings.theme = 'light';
+    if (previousVersion < 2) {
+      /* до версии 2 темой по умолчанию была светлая — переводим такие данные на тёмную один раз */
+      out.settings.theme = 'dark';
+    } else if (out.settings.theme !== 'light') {
+      out.settings.theme = 'dark';
+    }
     return out;
   }
 
@@ -327,7 +333,7 @@
   function demo() {
     var db = defaults();
     db.meta = { demo: true, banner: true, createdAt: new Date().toISOString() };
-    db.settings = { currency: '₽', laborRate: 600, electricityTariff: 5.6, defaultMarkup: 45, theme: 'light' };
+    db.settings = { currency: '₽', laborRate: 600, electricityTariff: 5.6, defaultMarkup: 45, theme: 'dark' };
 
     var p1 = {
       id: Calc.uid('prn'), name: 'Bambu Lab P1S', powerW: 350, serviceRate: 12,
