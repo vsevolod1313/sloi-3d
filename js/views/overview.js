@@ -30,6 +30,7 @@
           '<h2>Первый раз в «Слое»?</h2>' +
           '<p>Проведу по всем разделам: покажу, где добавить пластик, как посчитать заказ, настроить принтер и увидеть его окупаемость. Займёт пару минут.</p>' +
           '<div class="tour-intro-points"><span>Заказы</span><span>Пластик</span><span>Принтеры</span><span>Обслуживание</span><span>Настройки</span></div>' +
+          (db.meta && db.meta.demo ? '<span class="tour-intro-note">Сейчас включены демо-данные — очистить их можно в настройках.</span>' : '') +
         '</div>' +
         '<div class="tour-intro-actions">' +
           '<button type="button" class="btn primary" data-action="start-tour">' + UI.icon('help') + 'Начать обучение</button>' +
@@ -38,7 +39,7 @@
       '</section>';
     }
 
-    if (banner) {
+    if (banner && !showTourIntro) {
       html += '<div class="notice">' +
         '<span class="notice-icon">' + UI.icon('info') + '</span>' +
         '<div class="notice-text"><strong>Это демонстрационные данные.</strong> Посмотрите, как устроены заказы, пластик и обслуживание. Когда будете готовы — начните с нуля.</div>' +
@@ -81,7 +82,7 @@
     html += '<div class="stat-grid">' +
       statCard('Выручка', m(stats.orders.revenue), stats.orders.activeCount + ' ' + Calc.plural(stats.orders.activeCount, 'заказ', 'заказа', 'заказов') + ' · ' + ((stats.orders.counts.new || 0) + (stats.orders.counts.printing || 0)) + ' в работе', 'ruble', 'accent') +
       statCard('Себестоимость заказов', m(stats.orders.cost), 'пластик ' + m(stats.orders.plasticCost || 0) + ' · остальное ' + m(nonPlastic), 'chart', 'ink') +
-      statCard('Прибыль', m(stats.orders.profit), 'маржа ' + Calc.fmtPct(stats.orders.margin), 'trend-up', stats.orders.profit >= 0 ? 'good' : 'bad', stats.orders.profit < 0) +
+      statCard('Прибыль', m(stats.orders.profit), 'маржа ' + Calc.fmtPct(stats.orders.margin), 'trend-up', stats.orders.profit >= 0 ? 'good' : 'bad', stats.orders.profit < 0, true) +
       statCard('Пластик израсходован', Calc.fmtGrams(stats.plastic.grams), '≈ ' + Calc.fmtNum(stats.plastic.equivalentSpools, 1) + ' ' + Calc.plural(Math.round(stats.plastic.equivalentSpools), 'катушка', 'катушки', 'катушек') + ' · ' + m(stats.plastic.cost), 'spool', 'petrol') +
       statCard('Обслуживание принтера', m(stats.maintenance.total), stats.maintenance.count + ' ' + Calc.plural(stats.maintenance.count, 'операция', 'операции', 'операций') + ' · в этом месяце ' + m(stats.maintenance.monthTotal), 'wrench', 'violet') +
       statCard('Остаток пластика', Calc.fmtGrams(stats.stock.grams), m(stats.stock.value) + ' на складе · ' + stats.stock.count + ' ' + Calc.plural(stats.stock.count, 'катушка', 'катушки', 'катушек'), 'box', 'sand') +
@@ -130,6 +131,7 @@
         '</div>' +
         '<div class="chart">' +
           '<div class="chart-plot">' +
+            '<div class="chart-yaxis"><span>' + m(maxBar) + '</span><span>' + m(0) + '</span></div>' +
             '<div class="chart-grid"><span></span><span></span><span></span><span></span></div>' +
             monthly.map(function (mo) {
               return '<div class="chart-col" title="' + UI.esc(mo.fullLabel + ': выручка ' + m(mo.revenue) + ', себестоимость ' + m(mo.cost)) + '">' +
@@ -145,7 +147,7 @@
         '</div>' +
       '</section>' +
       '<section class="panel">' +
-        '<div class="panel-head"><div><h2>Пластик по категориям</h2><span class="panel-note">за всё время</span></div><a class="panel-link" href="#/plastic/categories">Подробнее' + UI.icon('arrow-right') + '</a></div>' +
+        '<div class="panel-head"><div><h2>Пластик по категориям</h2><span class="panel-note">за всё время · ' + m(stats.plastic.cost) + '</span></div><a class="panel-link" href="#/plastic/categories">Подробнее' + UI.icon('arrow-right') + '</a></div>' +
         donutBlock(materials, m, stats.plastic.grams) +
       '</section>' +
     '</div>';
@@ -193,8 +195,8 @@
     };
   };
 
-  function statCard(label, value, sub, iconName, tone, negative) {
-    return '<div class="stat-card stat-card--' + tone + '">' +
+  function statCard(label, value, sub, iconName, tone, negative, hero) {
+    return '<div class="stat-card stat-card--' + tone + (hero ? ' stat-card--hero' : '') + (hero && negative ? ' is-negative' : '') + '">' +
       '<div class="stat-top"><span class="stat-label">' + UI.esc(label) + '</span><span class="stat-icon">' + UI.icon(iconName) + '</span></div>' +
       '<div class="stat-value' + (negative ? ' neg' : '') + '">' + value + '</div>' +
       '<div class="stat-sub">' + sub + '</div>' +

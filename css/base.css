@@ -14,6 +14,7 @@
   --accent: #2d5be3;
   --accent-strong: #1e46bf;
   --accent-soft: #e9edfb;
+  --accent-line: rgba(45, 91, 227, .28);
   --good: #16794b;
   --good-soft: #e5f4ec;
   --bad: #b42318;
@@ -55,6 +56,7 @@ html[data-theme="dark"] {
   --accent: #5f8dff;
   --accent-strong: #83a8ff;
   --accent-soft: #15233d;
+  --accent-line: rgba(95, 141, 255, .4);
   --sidebar: #000000;
   --sidebar-text: #b8bac1;
   --sidebar-muted: #85878f;
@@ -306,6 +308,17 @@ html[data-theme="dark"] .theme-icon--moon { display: inline-flex; }
 .stat-sub { margin-top: 5px; font-size: 11.5px; color: var(--ink-3); line-height: 1.35; min-height: 15px; }
 .stat-card--compact { padding: 13px 15px; }
 .stat-card--compact .stat-value { font-size: 22px; margin-top: 8px; }
+
+.stat-card--hero {
+  background: linear-gradient(145deg, var(--accent-soft), var(--surface) 78%);
+  border-color: var(--accent-line);
+}
+.stat-card--hero .stat-value { font-size: 30px; }
+.stat-card--hero .stat-icon { background: var(--accent); color: #fff; }
+.stat-card--hero .stat-label { color: var(--ink-2); }
+.stat-card--hero.is-negative { background: linear-gradient(145deg, var(--bad-soft), var(--surface) 78%); border-color: rgba(180, 35, 24, .28); }
+.stat-card--hero.is-negative .stat-icon { background: var(--bad); color: #fff; }
+.stat-card--hero.is-negative .stat-value { color: var(--bad); }
 
 .stat-card--accent .stat-icon { background: var(--accent-soft); color: var(--accent); }
 .stat-card--ink .stat-icon { background: var(--surface-3); color: var(--ink-2); }

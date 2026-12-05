@@ -43,14 +43,15 @@
 .legend { display: flex; gap: 13px; flex-wrap: wrap; padding-top: 2px; }
 
 .chart { height: 208px; display: flex; flex-direction: column; }
-.chart-plot { position: relative; flex: 1; display: flex; align-items: stretch; gap: 6px; padding-top: 8px; min-height: 0; }
-.chart-grid { position: absolute; inset: 8px 0 30px; display: flex; flex-direction: column; justify-content: space-between; pointer-events: none; }
+.chart-plot { position: relative; flex: 1; display: flex; align-items: stretch; gap: 6px; padding-top: 8px; padding-left: 46px; min-height: 0; }
+.chart-yaxis { position: absolute; left: 0; top: 8px; bottom: 30px; width: 38px; display: flex; flex-direction: column; justify-content: space-between; text-align: right; font-size: 9.5px; color: var(--ink-3); white-space: nowrap; }
+.chart-grid { position: absolute; inset: 8px 0 30px 46px; display: flex; flex-direction: column; justify-content: space-between; pointer-events: none; }
 .chart-grid span { width: 100%; border-top: 1px dashed var(--line); }
 .chart-col { position: relative; z-index: 1; flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; }
 .chart-pair { flex: 1; display: flex; align-items: flex-end; justify-content: center; gap: 4px; width: 100%; min-height: 0; }
 .chart-bar { width: min(17px, 32%); min-height: 0; border-radius: 5px 5px 2px 2px; transition: height .3s ease; }
 .chart-bar--revenue { background: var(--accent); }
-.chart-bar--cost { background: var(--ink-3); opacity: .5; }
+.chart-bar--cost { background: var(--ink-3); opacity: .6; }
 .chart-col:hover .chart-bar--revenue { filter: brightness(1.08); }
 .chart-label { margin-top: 7px; font-size: 10.5px; color: var(--ink-3); }
 .chart-orders { height: 12px; font-size: 9px; color: var(--ink-3); opacity: .75; }
@@ -530,6 +531,7 @@
   background: var(--surface); color: var(--ink-2);
   font-size: 10.5px; font-weight: 550;
 }
+.tour-intro-note { display: block; margin-top: 7px; font-size: 10.5px; color: var(--ink-3); }
 .tour-intro-actions { display: flex; flex-wrap: wrap; gap: 8px; flex: none; position: relative; z-index: 1; }
 .tour-intro-actions .btn { height: 36px; }
 
